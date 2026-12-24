@@ -34,6 +34,9 @@ sources:
     location: "https://hexagonmath.org/abs/2612.06901"
     note: "Companion manuscript formally verified by this standalone Lean 4 package."
 related_formalizations:
+  - id: "https://prove2.me/theorems/e65f18c4-e305-56c4-8a3e-bbaec493018f"
+    relationship: other
+    note: "Prove2.me v2 5-node verified DAG (Lean v4.33.1 / Mathlib 0df444a, 5/5 Proved, public) mirroring the upgraded DFT Parseval, spectral ceiling, all-order Gaussian CF separation, and general Shamir threshold theorems."
   - id: "https://prove2.me/theorems/222a4db2-0113-549a-a190-cdd22af4b5be"
     relationship: other
     note: "Earlier Prove2.me 5-node verified DAG (Lean v4.33.1 / Mathlib 0df444a, 5/5 Proved, public)."
