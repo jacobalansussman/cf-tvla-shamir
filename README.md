@@ -1,4 +1,4 @@
-# CF-TVLA: Breaking 5th-Order TVLA and Prime-Field Shamir Quadratic Leakage with a Machine-Verified All-Classifier Accuracy Ceiling
+# Characteristic-Function Leakage Assessment (CF-TVLA): All-Order Moment-Matched Counterexamples, a Machine-Verified Spectral Accuracy Ceiling, and Prime-Field Shamir Quadratic Leakage
 
 Standalone Lean 4 formalization packaged for the Palomar Registry (`formalization.yaml` v0.4).
 
@@ -7,15 +7,13 @@ Standalone Lean 4 formalization packaged for the Palomar Registry (`formalizatio
 - **Mathlib commit:** `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`
 - **Comparator config:** `comparator.json` (`Challenge` vs `CFTVLAShamir`)
 
-## Headline Challenge Theorems (Zero Custom Definitions)
-- `CFTVLAShamir.bayes_optimal_accuracy_le_half_plus_half_tv`
-- `CFTVLAShamir.plancherel_l1_le_sqrt_n_l2`
-- `CFTVLAShamir.cf_tvla_comb_pi_exact_separation`
-- `CFTVLAShamir.gaussian_cf_damping_preserves_tv_ordering`
-- `CFTVLAShamir.shamir_t3_linear_lagrange_exact`
-- `CFTVLAShamir.shamir_t3_n5_quadratic_relation_exact`
-- `CFTVLAShamir.half_circle_decay_upper_bound_064`
-- `CFTVLAShamir.quadratic_vs_linear_threshold_dichotomy`
+## Headline Challenge Theorems
+- `CFTVLAShamir.dft_parseval_exact` (`CFTVLAShamir/DFTParseval.lean`): Exact $N$-point DFT Parseval identity $\sum_{\omega} \|\widehat{f}(\omega)\|^2 = N \sum_{x} f(x)^2$ via `Complex.exp`.
+- `CFTVLAShamir.cf_tvla_spectral_all_classifier_ceiling` (`CFTVLAShamir/SpectralCeiling.lean`): Vanishing DC spectral difference and universal all-classifier balanced-accuracy ceiling $\frac12 + \frac14 \sqrt{\sum_\omega \|\widehat{p}(\omega) - \widehat{q}(\omega)\|^2}$.
+- `CFTVLAShamir.all_order_tvla_blind_cf_gaussian_separated` (`CFTVLAShamir/AllOrderTVLABlind.lean`): General all-order ($d \ge 1$) disjoint-support binomial-parity probability distributions matching all raw moments $k < d$, with exact noiseless CF separation $2$ at $\omega = \pi$ and exact positive Gaussian-smoothed separation $2 e^{-\sigma^2\pi^2/2}$ for every $\sigma > 0$.
+- `CFTVLAShamir.shamir_quadratic_leakage_sharp_threshold` (`CFTVLAShamir/ShamirQuadraticThreshold.lean`): Exact necessary-and-sufficient threshold $2t - 1 \le n$ for universal quadratic Shamir share reconstruction over arbitrary fields $K$ of $\operatorname{char}(K) \ne 2$.
+
+Shared mathematical definitions (`dft`, `wEven`, `wOdd`, `cfDiscrete`, `cfGaussianSmoothed`) live in `CFTVLAShamir/Defs.lean` and match verbatim with `Challenge.lean`. Four companion modules (`MomentLeakageAmbiguity`, `MomentAttackBypass`, `CFTVLACertification`, `ShamirPrimeLeakageCFTVLA`) additionally verify fiber-cardinality bounds, the explicit 5th-order comb with an 8-unit ReLU distinguisher, binomial moment convolution invariance, and concrete $t = 3$ ring identities.
 
 ## Reproduction & Verification
 ```bash
@@ -23,7 +21,12 @@ lake exe cache get
 bash scripts/verify.sh
 ```
 
-All library modules compile with `-DautoImplicit=false -DwarningAsError=true`, zero `sorry`, zero custom axioms (strictly `[propext, Classical.choice, Quot.sound]` or empty), and pass fresh independent kernel replay via `lake env leanchecker --verbose --fresh Compare`. The only `sorry` occurrences live exclusively in `Challenge.lean` per the Palomar Comparator interface.
+`scripts/verify.sh` verifies:
+1. Clean build of `CFTVLAShamir`, `Challenge`, and `Compare` (where `Compare.lean` runs `#print axioms` on the four headline theorems, verifying dependence on a subset of `[propext, Classical.choice, Quot.sound]`, and serves as the entry module for fresh kernel replay).
+2. Zero-cheat scan across all library modules (excluding `Challenge.lean`, where the specification `sorry` stubs live).
+3. Strict compilation of every library module under `-DautoImplicit=false -DwarningAsError=true`.
+4. Exact structural `Expr` equality of all 5 shared definitions and 4 headline theorems between `Challenge` and `CFTVLAShamir`.
+5. Fresh independent kernel replay via `lake env leanchecker --verbose --fresh Compare`.
 
 ## License
 Apache-2.0

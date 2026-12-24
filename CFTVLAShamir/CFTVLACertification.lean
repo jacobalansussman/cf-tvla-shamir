@@ -11,38 +11,22 @@ public import Mathlib.Tactic.Ring
 @[expose] public section
 
 /-!
-# Bridge 28 (Real-World Advance #1): Characteristic-Function Post-TVLA Certification Theorem (CF-TVLA)
+# Characteristic-Function Certification Foundations (`CFTVLAShamir.CFTVLACertification`)
 
-Formalizes the exact mathematical laws behind `bridge28_cf_tvla_certification_audit.py`:
-
-1. **Universal Bayes / All-Neural-Network Accuracy Ceiling (`bayes_optimal_accuracy_le_half_plus_half_tv`):**
-   For ANY binary classifier `c : Fin n → [0, 1]` (MLP, CNN, Transformer, or Bayes-optimal)
-   distinguishing two discrete leakage distributions `p, q` summing to `1`, balanced classification
-   accuracy is unconditionally upper-bounded by `1/2 + (1/4) ∑ |p_i - q_i| = 1/2 + (1/2) TV(p, q)`.
-2. **Exact 1D Characteristic-Function Separation of 5th-Order TVLA-Blind Combs (`cf_tvla_comb_pi_exact_separation`):**
-   At `ω = π`, `cos(π x) = (-1)^x` equals `+1` on every even integer and `-1` on every odd integer,
-   giving the maximum possible characteristic-function gap `|φ₀(π) - φ₁(π)| = 2` on the exact
-   comb distributions where classical TVLA orders `1..5` vanish identically.
-3. **Exact 2D Characteristic-Function Separation of Dual-Rail XOR Checkerboards (`cf_tvla_2d_xor_exact_separation`):**
-   At `ω = (π/2, π/2)`, the 2D complex character `e^{i (π/2) (x₁ + x₂)} = (-x₁ x₂, 0)` separates
-   `S₀ = {(-1,1), (1,-1)}` from `S₁ = {(-1,-1), (1,1)}` with maximum gap `2` while all 1D TVLA
-   marginals vanish identically.
-4. **Gaussian Thermal-Noise Characteristic-Function Damping Law (`gaussian_cf_damping_preserves_tv_ordering`):**
-   Independent Gaussian noise multiplies the characteristic-function gap by `d ∈ (0, 1]`, strictly
-   attenuating every frequency probe while preserving zero-gap invariance.
-5. **Discrete Plancherel `L¹`–`L²` Energy Bridge (`plancherel_l1_le_sqrt_n_l2`):**
-   For any `f : Fin n → ℝ`, `(∑ i, |f i|)² ≤ n · ∑ i, (f i)²`, bridging total-variation (`L¹`)
-   certification directly to squared-spectrum (`L²`) characteristic-function norms.
+Formalizes the foundational inequalities and separation identities of Section 3:
+1. `bayes_optimal_accuracy_le_half_plus_half_tv`: universal Bayes / all-classifier accuracy
+   ceiling `(1/2) ∑ i, (p i * (1 - c i) + q i * c i) ≤ 1/2 + (1/4) ∑ i, |p i - q i|`.
+2. `cf_tvla_comb_pi_exact_separation`: exact `ω = π` separation `2` on even vs. odd weights.
+3. `cf_tvla_2d_xor_exact_separation`: exact `ω = (π/2, π/2)` separation `2` on 2D dual-rail XOR.
+4. `gaussian_cf_damping_preserves_tv_ordering`: monotone positive damping by `d ∈ (0, 1]`.
+5. `plancherel_l1_le_sqrt_n_l2`: discrete Cauchy–Schwarz `L¹`–`L²` bound `(∑ |f_i|)² ≤ n ∑ f_i²`.
 -/
 
-namespace PQCATG.CFTVLACertification
+namespace CFTVLAShamir.CFTVLACertification
 
 open scoped BigOperators
 
-/-- **Theorem 28.1 (Universal Bayes / All-Neural-Network Accuracy Ceiling via Total Variation):**
-For ANY two probability distributions `p, q : Fin n → ℝ` summing to `1` and ANY randomized
-classifier `c : Fin n → ℝ` with `0 ≤ c i ≤ 1`, its balanced accuracy
-`(1/2) ∑ i, (p i * (1 - c i) + q i * c i)` is unconditionally `≤ 1/2 + (1/4) ∑ i, |p i - q i|`. -/
+/-- Universal Bayes / all-classifier accuracy ceiling via total variation on `Fin n`. -/
 theorem bayes_optimal_accuracy_le_half_plus_half_tv
     {n : ℕ} (p q c : Fin n → ℝ)
     (hp : ∑ i : Fin n, p i = 1)
@@ -96,10 +80,7 @@ theorem bayes_optimal_accuracy_le_half_plus_half_tv
     rw [h1, h2]
   linarith
 
-/-- **Theorem 28.2 (Exact `ω = π` Characteristic-Function Separation of Even vs. Odd TVLA-Blind Combs):**
-For ANY normalized probability weights `(we0, we1, we2)` on even integers `{-2, 0, 2}` and
-`(wo0, wo1, wo2, wo3)` on odd integers `{-3, -1, 1, 3}`, evaluating the real characteristic-function
-probe `cos(π x) = (-1)^x` yields `φ₀(π) = +1` and `φ₁(π) = -1`, achieving maximum separation `2`. -/
+/-- Exact `ω = π` characteristic-function separation `2` for normalized even- vs. odd-support weights. -/
 theorem cf_tvla_comb_pi_exact_separation
     (we0 we1 we2 wo0 wo1 wo2 wo3 : ℝ)
     (he : we0 + we1 + we2 = 1)
@@ -113,10 +94,7 @@ theorem cf_tvla_comb_pi_exact_separation
   rw [h1, h2]
   norm_num
 
-/-- **Theorem 28.3 (Exact 2D Characteristic-Function Separation of Dual-Rail XOR Checkerboards):**
-Using the exact `ω = (π/2, π/2)` complex character `e^{i (π/2) x} = (0, x)` for `x ∈ {-1, 1}`,
-the 2D product character `(0, x₁) · (0, x₂) = (-x₁ x₂, 0)` averages to `+1` on `S₀ = {(-1,1), (1,-1)}`
-and `-1` on `S₁ = {(-1,-1), (1,1)}`, giving exact separation `2`! -/
+/-- Exact 2D `ω = (π/2, π/2)` character separation `2` on the dual-rail XOR checkerboard. -/
 theorem cf_tvla_2d_xor_exact_separation :
     let reProd : ℝ → ℝ → ℝ := fun x1 x2 => 0 * 0 - x1 * x2
     let imProd : ℝ → ℝ → ℝ := fun x1 x2 => 0 * x2 + x1 * 0
@@ -126,10 +104,8 @@ theorem cf_tvla_2d_xor_exact_separation :
     |((reProd (-1) 1 + reProd 1 (-1)) / 2) - ((reProd (-1) (-1) + reProd 1 1) / 2)| = 2 := by
   norm_num
 
-/-- **Theorem 28.4 (Gaussian Thermal-Noise Characteristic-Function Damping Law):**
-Independent Gaussian thermal noise multiplies every characteristic-function gap `|φ₀(ω) - φ₁(ω)|`
-by the positive damping factor `d ∈ (0, 1]`, monotonically attenuating the gap while preserving
-strict positivity whenever the clean distributions differ at frequency `ω`. -/
+/-- Positive damping law: multiplication by `d ∈ (0, 1]` scales `|φ₀ - φ₁|` by `d` and preserves
+strict positivity whenever `φ₀ ≠ φ₁`. -/
 theorem gaussian_cf_damping_preserves_tv_ordering
     (phi0 phi1 d : ℝ) (hd0 : 0 < d) (hd1 : d ≤ 1) :
     |d * phi0 - d * phi1| = d * |phi0 - phi1| ∧
@@ -145,9 +121,7 @@ theorem gaussian_cf_damping_preserves_tv_ordering
     rw [heq]
     exact mul_pos hd0 (abs_pos.mpr (sub_ne_zero.mpr hne))
 
-/-- **Theorem 28.5 (Discrete Plancherel `L¹`–`L²` Certification Bridge):**
-For ANY finite signal `f : Fin n → ℝ`, `(∑ i, |f i|)² ≤ n · ∑ i, (f i)²`, bounding the
-total-variation `L¹` norm directly in terms of the `L²` (Plancherel / Parseval) energy. -/
+/-- Discrete Cauchy–Schwarz `L¹`–`L²` inequality: `(∑ i, |f i|)² ≤ n * ∑ i, (f i)²`. -/
 theorem plancherel_l1_le_sqrt_n_l2 {n : ℕ} (f : Fin n → ℝ) :
     (∑ i : Fin n, |f i|) ^ 2 ≤ (n : ℝ) * ∑ i : Fin n, (f i) ^ 2 := by
   have hnonneg : 0 ≤ ∑ i : Fin n, ∑ j : Fin n, (|f i| - |f j|) ^ 2 :=
@@ -174,6 +148,6 @@ theorem plancherel_l1_le_sqrt_n_l2 {n : ℕ} (f : Fin n → ℝ) :
     ring
   linarith
 
-end PQCATG.CFTVLACertification
+end CFTVLAShamir.CFTVLACertification
 
 end

@@ -11,32 +11,14 @@ public import Mathlib.Tactic.NormNum
 @[expose] public section
 
 /-!
-# Side-Channel Moment-Order Blindness & Exact Supplementary Storage (`MomentLeakageAmbiguity`)
+# Supplementary-Storage Fiber Lower Bounds and 3rd-Order Moment Blindness
 
-Machine-verifies `What-must-survive.pdf` (Propositions 1–2 & §1/§3) applied to side-channel
-leakage certification (low-order TVLA / collision-moment summaries vs. worst-case top-`k`
-guessing advantage and Rényi-∞ min-entropy).
-
-## Verified Theorems
-1. **`supplementary_storage_pigeonhole_lb`** (Proposition 1 — Exact Supplementary Storage LB):
-   If an encoder stores a label `enc x : Fin L` alongside retained summary `A x` and a decoder
-   `dec (A x) (enc x) = B x` recovers task `B` losslessly on all `x`, then for EVERY fiber `a`,
-   the number of distinct `B`-signatures in `{x | A x = a}` is at most `L`.
-2. **`fiber_card_composition_le`** (Proposition 2 — Successive Tasks):
-   `fiberCard A C a ≤ fiberCard A B a * M` whenever every `B`-fiber has at most `M` `C`-signatures.
-3. **`fiber_card_prod_eq`** (Proposition 2 — Independent Copies):
-   On Cartesian products `X × Y`, `fiberCard (A × A') (B × B') (a, a') = fiberCard A B a * fiberCard A' B' a'`.
-4. **`moment3_blindness_top2_separation`** (`What-must-survive` §1):
-   The 8-outcome distributions `P = (48,46,37,36,28,27,18,16)/256` and
-   `Q = (48,45,40,34,30,24,19,16)/256` have IDENTICAL 1st, 2nd, and 3rd moments (`256, 9178, 356800`),
-   yet strictly different top-2 guessing probability (`94 ≠ 93`) and 4th moment!
-5. **`moment3_blindness_min_entropy_separation`** (PTE-3 Min-Entropy Separation):
-   The 4-outcome distributions `P' = (12, 8, 5, 1)/26` and `Q' = (11, 10, 3, 2)/26` have IDENTICAL
-   1st, 2nd, and 3rd moments (`26, 234, 2366`), yet strictly different top-1 guessing probability /
-   Rényi-∞ min-entropy (`12 ≠ 11`)!
+Formalizes exact fiber-cardinality lower bounds for lossless summary recovery (Propositions 2.1–2.2)
+and finite-outcome 3rd-order power-sum moment blindness examples separating top-2 guessing mass and
+Rényi-∞ min-entropy (Proposition 2.3).
 -/
 
-namespace PQCATG.MomentLeakageAmbiguity
+namespace CFTVLAShamir.MomentLeakageAmbiguity
 
 open scoped BigOperators
 
@@ -50,10 +32,9 @@ def fiberCard {X α β : Type*} [Fintype X] [DecidableEq α] [DecidableEq β]
     (A : X → α) (B : X → β) (a : α) : ℕ :=
   (fiberImage A B a).card
 
-/-- **Theorem 1 (Exact Supplementary Storage Lower Bound — `What-must-survive` Proposition 1):**
-If a deterministic encoder saves a label in `Fin L` alongside `A x` and a decoder recovers `B x`
-losslessly for every `x`, then EVERY fiber satisfies `fiberCard A B a ≤ L` (hence `⌈log₂ d⌉`
-extra bits are strictly necessary). -/
+/-- Exact supplementary-storage lower bound: if a deterministic encoder stores a label in `Fin L`
+alongside `A x` and a decoder recovers `B x` losslessly for every `x`, then every fiber satisfies
+`fiberCard A B a ≤ L`. -/
 theorem supplementary_storage_pigeonhole_lb {X α β : Type*} [Fintype X]
     [DecidableEq α] [DecidableEq β] (A : X → α) (B : X → β) (L : ℕ)
     (enc : X → Fin L) (dec : α → Fin L → β)
@@ -72,9 +53,8 @@ theorem supplementary_storage_pigeonhole_lb {X α β : Type*} [Fintype X]
     _ ≤ (Finset.univ : Finset (Fin L)).card := Finset.card_image_le
     _ = L := by simp
 
-/-- **Theorem 2 (Successive-Task Composition Bound — `What-must-survive` Proposition 2a):**
-For any chain of summaries `A`, `B`, `C`, if every `B`-fiber has at most `M` distinct
-`C`-signatures, then `fiberCard A C a ≤ fiberCard A B a * M`. -/
+/-- Successive-task composition bound: if every `B`-fiber has at most `M` distinct `C`-signatures,
+then `fiberCard A C a ≤ fiberCard A B a * M`. -/
 theorem fiber_card_composition_le {X α β γ : Type*} [Fintype X]
     [DecidableEq α] [DecidableEq β] [DecidableEq γ]
     (A : X → α) (B : X → β) (C : X → γ) (M : ℕ)
@@ -94,9 +74,8 @@ theorem fiber_card_composition_le {X α β γ : Type*} [Fintype X]
     _ ≤ ∑ _b ∈ fiberImage A B a, M := Finset.sum_le_sum fun b _ => hM b
     _ = (fiberImage A B a).card * M := by simp
 
-/-- **Theorem 3 (Independent-Copy Multiplicativity — `What-must-survive` Proposition 2b):**
-On Cartesian product inputs `X × Y`, the joint fiber size equals the exact product:
-  `fiberCard (A × A') (B × B') (a, a') = fiberCard A B a * fiberCard A' B' a'`. -/
+/-- Independent-copy multiplicativity on Cartesian products:
+`fiberCard (A × A') (B × B') (a, a') = fiberCard A B a * fiberCard A' B' a'`. -/
 theorem fiber_card_prod_eq {X Y α₁ α₂ β₁ β₂ : Type*} [Fintype X] [Fintype Y]
     [DecidableEq α₁] [DecidableEq α₂] [DecidableEq β₁] [DecidableEq β₂]
     (A : X → α₁) (A' : Y → α₂) (B : X → β₁) (B' : Y → β₂) (a : α₁) (a' : α₂) :
@@ -121,10 +100,9 @@ theorem fiber_card_prod_eq {X Y α₁ α₂ β₁ β₂ : Type*} [Fintype X] [Fi
 def momentNat {n : ℕ} (p : Fin n → ℕ) (k : ℕ) : ℕ :=
   ∑ i : Fin n, (p i) ^ k
 
-/-- **Theorem 4 (3rd-Order Side-Channel Moment Blindness — Top-2 Guessing Separation):**
-The exact 8-outcome distributions from `What-must-survive.pdf` §1 have IDENTICAL 1st, 2nd, and
-3rd power-sum moments (`256, 9178, 356800`), yet strictly different top-2 guessing mass
-(`94/256 ≠ 93/256`) and 4th moment! -/
+/-- 3rd-order moment blindness on 8 outcomes: `P` and `Q` have identical 1st, 2nd, and 3rd
+power-sum moments (`256, 9178, 356800`) yet distinct top-2 guessing mass (`94/256 ≠ 93/256`) and
+distinct 4th power sums. -/
 theorem moment3_blindness_top2_separation :
     let P : Fin 8 → ℕ := ![48, 46, 37, 36, 28, 27, 18, 16]
     let Q : Fin 8 → ℕ := ![48, 45, 40, 34, 30, 24, 19, 16]
@@ -137,10 +115,9 @@ theorem moment3_blindness_top2_separation :
   simp only [Fin.sum_univ_eight, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   norm_num
 
-/-- **Theorem 5 (PTE-3 Side-Channel Min-Entropy Blindness — Top-1 Guessing Separation):**
-Even on just 4 outcomes, `P' = (12, 8, 5, 1)/26` and `Q' = (11, 10, 3, 2)/26` share IDENTICAL
-1st, 2nd, and 3rd statistical moments (`26, 234, 2366`), yet have strictly different top-1
-guessing probability / Rényi-∞ min-entropy (`12/26 ≠ 11/26`)! -/
+/-- 3rd-order moment blindness on 4 outcomes: `P' = (12, 8, 5, 1)/26` and `Q' = (11, 10, 3, 2)/26`
+share identical 1st, 2nd, and 3rd power-sum moments (`26, 234, 2366`) yet distinct top-1 guessing
+mass / Rényi-∞ min-entropy (`12/26 ≠ 11/26`). -/
 theorem moment3_blindness_min_entropy_separation :
     let P' : Fin 4 → ℕ := ![12, 8, 5, 1]
     let Q' : Fin 4 → ℕ := ![11, 10, 3, 2]
@@ -153,6 +130,6 @@ theorem moment3_blindness_min_entropy_separation :
   simp only [Fin.sum_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   norm_num
 
-end PQCATG.MomentLeakageAmbiguity
+end CFTVLAShamir.MomentLeakageAmbiguity
 
 end

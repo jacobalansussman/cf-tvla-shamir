@@ -2,14 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "CFTVLAShamir",
   "theorem_names": [
-    "CFTVLAShamir.bayes_optimal_accuracy_le_half_plus_half_tv",
-    "CFTVLAShamir.plancherel_l1_le_sqrt_n_l2",
-    "CFTVLAShamir.cf_tvla_comb_pi_exact_separation",
-    "CFTVLAShamir.gaussian_cf_damping_preserves_tv_ordering",
-    "CFTVLAShamir.shamir_t3_linear_lagrange_exact",
-    "CFTVLAShamir.shamir_t3_n5_quadratic_relation_exact",
-    "CFTVLAShamir.half_circle_decay_upper_bound_064",
-    "CFTVLAShamir.quadratic_vs_linear_threshold_dichotomy"
+    "CFTVLAShamir.dft_parseval_exact",
+    "CFTVLAShamir.cf_tvla_spectral_all_classifier_ceiling",
+    "CFTVLAShamir.all_order_tvla_blind_cf_gaussian_separated",
+    "CFTVLAShamir.shamir_quadratic_leakage_sharp_threshold"
   ],
   "permitted_axioms": [
     "propext",

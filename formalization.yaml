@@ -2,9 +2,9 @@
 # Palomar v0.4 submission metadata (Lean v4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
 version: "v0.4"
 project:
-  name: "CF-TVLA: Breaking 5th-Order TVLA and Prime-Field Shamir Quadratic Leakage with a Machine-Verified All-Classifier Accuracy Ceiling"
+  name: "Characteristic-Function Leakage Assessment (CF-TVLA): All-Order Moment-Matched Counterexamples, a Machine-Verified Spectral Accuracy Ceiling, and Prime-Field Shamir Quadratic Leakage"
   description: >-
-    A zero-sorry, zero-custom-axiom Lean 4 formalization of characteristic-function side-channel certification (CF-TVLA), higher-order TVLA counterexamples, and prime-field Shamir quadratic leakage identities: (1) universal Bayes/all-classifier balanced accuracy ceiling 1/2 + (1/2) TV(p, q) for every discrete classifier c : Fin n -> [0, 1]; (2) discrete L^1-L^2 Plancherel energy bridge (sum |f_i|)^2 <= n sum f_i^2; (3) exact 5th-order moment-matched disjoint-support distributions (TV = 1) separated by an explicit 8-unit ReLU network and by omega = pi characteristic-function probing, with invariance under arbitrary independent additive noise; (4) exact supplementary-storage fiber lower bounds; and (5) exact prime-field Shamir t = 3 linear and 5-party quadratic share identities over arbitrary commutative rings R, with the sharp quadratic threshold dichotomy 2t - 1 <= n.
+    A zero-sorry, zero-custom-axiom Lean 4 formalization of characteristic-function side-channel certification (CF-TVLA), all-order TVLA-blind moment-matched counterexamples, and prime-field Shamir quadratic leakage thresholds. The four headline Challenge theorems establish: (1) the exact N-point discrete Fourier transform Parseval identity sum_omega ||dft N f omega||^2 = N sum_x (f x)^2 over Fin N -> R; (2) the universal spectral all-classifier accuracy ceiling (1/2) sum_i (p_i (1 - c_i) + q_i c_i) <= 1/2 + (1/4) sqrt(sum_omega ||dft N p omega - dft N q omega||^2) with vanishing DC difference dft N p 0 - dft N q 0 = 0; (3) an all-order family of disjoint-support binomial-parity probability distributions wEven d, wOdd d on Fin (d + 1) matching all raw moments k < d identically while achieving exact noiseless characteristic-function separation 2 at omega = pi and exact positive Gaussian-smoothed separation 2 * exp(-(sigma^2 pi^2 / 2)) for every sigma > 0; and (4) the exact necessary-and-sufficient Shamir quadratic-leakage threshold (exists lam, forall P, natDegree P < t -> sum_i lam_i P(alpha_i)^2 = P(0)^2) <-> 2t - 1 <= n over arbitrary fields K of characteristic != 2 and injective nonzero evaluation points. Four companion modules additionally formalize supplementary-storage fiber lower bounds, an explicit 5th-order TVLA-blind comb with an 8-unit ReLU distinguisher, binomial moment convolution invariance, and concrete small-hardware Shamir ring identities.
   authors: ["Jacob Sussman"]
   responsible_maintainers: ["Jacob Sussman"]
   license: "Apache-2.0"
@@ -18,17 +18,17 @@ sources:
     type: other
     relationship: background
     location: "Note 000096"
-    note: "Motivates the prime-field Shamir quadratic share identity and small-hardware regime t <= (n+1)/2."
+    note: "Motivates the prime-field Shamir quadratic share identity and small-hardware regime 2t - 1 <= n."
   - title: "A Testing Methodology for Side-Channel Resistance Validation (TVLA)"
     authors: ["Gilbert Goodwill", "Benjamin Jun", "Josh Jaffe", "Pankaj Rohatgi"]
     id: "https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/08_goodwill.pdf"
     type: paper
     relationship: background
     location: "Welch t-test leakage assessment methodology"
-    note: "Baseline statistical moment-based side-channel test bypassed by our exact 5th-order moment-matched comb."
-  - title: "CF-TVLA: Breaking 5th-Order TVLA and Prime-Field Shamir Quadratic Leakage with a Machine-Verified All-Classifier Accuracy Ceiling"
+    note: "Baseline statistical moment-based side-channel test bypassed at arbitrary order d by our moment-matched binomial-parity combs."
+  - title: "Characteristic-Function Leakage Assessment (CF-TVLA): All-Order Moment-Matched Counterexamples, a Machine-Verified Spectral Accuracy Ceiling, and Prime-Field Shamir Quadratic Leakage"
     authors: ["Jacob Sussman"]
-    id: "hexagon:2612.06901v1"
+    id: "hexagon:2612.06901v2"
     type: paper
     relationship: formalizes
     location: "https://hexagonmath.org/abs/2612.06901"
@@ -36,10 +36,10 @@ sources:
 related_formalizations:
   - id: "https://prove2.me/theorems/222a4db2-0113-549a-a190-cdd22af4b5be"
     relationship: other
-    note: "Prove2.me 5-node verified DAG (Lean v4.33.1 / Mathlib 0df444a, 5/5 Proved, public)."
+    note: "Earlier Prove2.me 5-node verified DAG (Lean v4.33.1 / Mathlib 0df444a, 5/5 Proved, public)."
 status:
   scope: >-
-    All eight Challenge theorems are proved universally over arbitrary discrete distributions p, q : Fin n -> R, arbitrary randomized classifiers c : Fin n -> [0, 1], arbitrary commutative rings R, and arbitrary natural numbers t, n, with zero custom definitions in their types. The remaining modules additionally verify the explicit 5th-order TVLA-blind comb, explicit 8-neuron ReLU classifier, noise-convolution invariance, and fiber-cardinality bounds. Empirical power-trace z-scores and ChipWhisperer simulations live in the companion Python scripts and are recorded separately as exact integer comparison witnesses.
+    All four headline Challenge theorems are proved in full generality: arbitrary N > 0 and arbitrary discrete distributions p, q : Fin N -> R and randomized classifiers c : Fin N -> [0, 1] for DFT Parseval and the spectral all-classifier accuracy ceiling; arbitrary order d >= 1 and Gaussian noise sigma > 0 for all-order moment-matched binomial-parity combs and Gaussian-smoothed characteristic functions; and arbitrary fields K with 2 != 0, t, n >= 1, and injective nonzero evaluation points alpha : Fin n -> K for the sharp Shamir quadratic-leakage threshold 2t - 1 <= n. Five transparent mathematical helper definitions (dft, wEven, wOdd, cfDiscrete, cfGaussianSmoothed) are shared verbatim between Challenge.lean and CFTVLAShamir. Four companion modules additionally verify supplementary-storage fiber lower bounds, an explicit 5th-order comb with an 8-unit ReLU distinguisher, binomial moment convolution invariance, and concrete t = 3 ring identities. Software Monte Carlo simulations live in the external Python scripts under experiments/ rather than inside Lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -48,63 +48,44 @@ automation:
     - method: agent
       models: ["Gemini"]
       framework: "Antigravity CLI"
-      tool_setup: "Lean v4.37.1 formalization, Palomar Challenge/Comparator packaging, strict -DautoImplicit=false -DwarningAsError=true checks, and fresh leanchecker replay on Linux."
+      tool_setup: "Lean v4.37.1 formalization, Palomar Challenge/Comparator packaging, strict -DautoImplicit=false -DwarningAsError=true checks, exact Expr comparator verification, and fresh leanchecker replay on Linux."
   notes: >-
     Initiated, directed, and reviewed by Jacob Sussman with Gemini (Antigravity CLI).
     Verified on Lean v4.37.1 / Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf with zero sorry (outside Challenge.lean),
     zero custom axioms, #print axioms subset of [propext, Classical.choice, Quot.sound],
+    exact Expr match between Challenge and CFTVLAShamir for all 5 helper defs and 4 headline theorems,
     and fresh kernel replay via leanchecker --verbose --fresh Compare.
 fidelity:
   divergences: >-
-    None on the formal mathematical theorems. The universal accuracy ceiling holds for all discrete distributions supported on Fin n; extending it to continuous Lebesgue densities is not formalized here. Empirical t-test / z-score statistics from simulated traces are certified only as arithmetic comparison witnesses.
+    None on the formal mathematical theorems. The DFT Parseval identity and spectral all-classifier ceiling are formalized for arbitrary finite discrete domains Fin N; extending them to continuous Lebesgue densities or finite-grid empirical scans is discussed in the manuscript and not formalized in Lean here. Monte Carlo trace simulations and numerical quadrature are executed externally in Python rather than inside Lean.
 review:
   status: agent-reviewed
   reviewers: ["Gemini"]
   notes: >-
-    Automated statement fidelity, zero-cheat scan, strict compiler check
+    Automated statement fidelity, exact Expr comparator check, zero-cheat scan, strict compiler check
     (-DautoImplicit=false -DwarningAsError=true), axiom audit, and fresh leanchecker replay
     performed by Gemini (Antigravity CLI) under Jacob Sussman's direction.
 alignment:
   namespace: CFTVLAShamir
   statements:
-    - source: "Companion manuscript — bayes_optimal_accuracy_le_half_plus_half_tv"
-      lean: CFTVLAShamir.bayes_optimal_accuracy_le_half_plus_half_tv
-      module: CFTVLAShamir
+    - source: "Companion manuscript — Theorem 3.3 (Exact N-point DFT Parseval identity)"
+      lean: CFTVLAShamir.dft_parseval_exact
+      module: CFTVLAShamir.DFTParseval
       status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — plancherel_l1_le_sqrt_n_l2"
-      lean: CFTVLAShamir.plancherel_l1_le_sqrt_n_l2
-      module: CFTVLAShamir
+      note: "Exact Expr match for dft and dft_parseval_exact against Challenge.lean."
+    - source: "Companion manuscript — Theorem 3.4 (CF-TVLA spectral all-classifier accuracy ceiling)"
+      lean: CFTVLAShamir.cf_tvla_spectral_all_classifier_ceiling
+      module: CFTVLAShamir.SpectralCeiling
       status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — cf_tvla_comb_pi_exact_separation"
-      lean: CFTVLAShamir.cf_tvla_comb_pi_exact_separation
-      module: CFTVLAShamir
+      note: "Combines Bayes risk ceiling, Cauchy-Schwarz L1-L2 bridge, and DFT Parseval with vanishing DC difference; exact Expr match against Challenge.lean."
+    - source: "Companion manuscript — Theorem 2.9 (All-order TVLA-blind binomial comb and Gaussian-smoothed CF separation)"
+      lean: CFTVLAShamir.all_order_tvla_blind_cf_gaussian_separated
+      module: CFTVLAShamir.AllOrderTVLABlind
       status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — gaussian_cf_damping_preserves_tv_ordering"
-      lean: CFTVLAShamir.gaussian_cf_damping_preserves_tv_ordering
-      module: CFTVLAShamir
+      note: "Exact Expr match for wEven, wOdd, cfDiscrete, cfGaussianSmoothed, and theorem statement against Challenge.lean."
+    - source: "Companion manuscript — Theorem 4.1 (Sharp Shamir quadratic-leakage threshold 2t - 1 <= n)"
+      lean: CFTVLAShamir.shamir_quadratic_leakage_sharp_threshold
+      module: CFTVLAShamir.ShamirQuadraticThreshold
       status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — shamir_t3_linear_lagrange_exact"
-      lean: CFTVLAShamir.shamir_t3_linear_lagrange_exact
-      module: CFTVLAShamir
-      status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — shamir_t3_n5_quadratic_relation_exact"
-      lean: CFTVLAShamir.shamir_t3_n5_quadratic_relation_exact
-      module: CFTVLAShamir
-      status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — half_circle_decay_upper_bound_064"
-      lean: CFTVLAShamir.half_circle_decay_upper_bound_064
-      module: CFTVLAShamir
-      status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
-    - source: "Companion manuscript — quadratic_vs_linear_threshold_dichotomy"
-      lean: CFTVLAShamir.quadratic_vs_linear_threshold_dichotomy
-      module: CFTVLAShamir
-      status: proved
-      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+      note: "Proved over arbitrary fields K with 2 != 0 via Lagrange interpolation and polynomial polarization; exact Expr match against Challenge.lean."
 acknowledgements: "Lean and Mathlib contributors."
