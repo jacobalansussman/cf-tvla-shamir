@@ -33,7 +33,10 @@ sources:
     relationship: formalizes
     location: "https://hexagonmath.org/abs/2612.06901"
     note: "Companion manuscript formally verified by this standalone Lean 4 package."
-related_formalizations: []
+related_formalizations:
+  - id: "https://prove2.me/theorems/222a4db2-0113-549a-a190-cdd22af4b5be"
+    relationship: other
+    note: "Prove2.me 5-node verified DAG (Lean v4.33.1 / Mathlib 0df444a, 5/5 Proved, public)."
 status:
   scope: >-
     All eight Challenge theorems are proved universally over arbitrary discrete distributions p, q : Fin n -> R, arbitrary randomized classifiers c : Fin n -> [0, 1], arbitrary commutative rings R, and arbitrary natural numbers t, n, with zero custom definitions in their types. The remaining modules additionally verify the explicit 5th-order TVLA-blind comb, explicit 8-neuron ReLU classifier, noise-convolution invariance, and fiber-cardinality bounds. Empirical power-trace z-scores and ChipWhisperer simulations live in the companion Python scripts and are recorded separately as exact integer comparison witnesses.
