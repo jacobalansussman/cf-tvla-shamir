@@ -26,6 +26,13 @@ sources:
     relationship: background
     location: "Welch t-test leakage assessment methodology"
     note: "Baseline statistical moment-based side-channel test bypassed by our exact 5th-order moment-matched comb."
+  - title: "CF-TVLA: Breaking 5th-Order TVLA and Prime-Field Shamir Quadratic Leakage with a Machine-Verified All-Classifier Accuracy Ceiling"
+    authors: ["Jacob Sussman"]
+    id: "hexagon:2612.06901v1"
+    type: paper
+    relationship: formalizes
+    location: "https://hexagonmath.org/abs/2612.06901"
+    note: "Companion manuscript formally verified by this standalone Lean 4 package."
 related_formalizations: []
 status:
   scope: >-
