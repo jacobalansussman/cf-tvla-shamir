@@ -1,0 +1,100 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Palomar v0.4 submission metadata (Lean v4.37.1, Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+version: "v0.4"
+project:
+  name: "CF-TVLA: Breaking 5th-Order TVLA and Prime-Field Shamir Quadratic Leakage with a Machine-Verified All-Classifier Accuracy Ceiling"
+  description: >-
+    A zero-sorry, zero-custom-axiom Lean 4 formalization of characteristic-function side-channel certification (CF-TVLA), higher-order TVLA counterexamples, and prime-field Shamir quadratic leakage identities: (1) universal Bayes/all-classifier balanced accuracy ceiling 1/2 + (1/2) TV(p, q) for every discrete classifier c : Fin n -> [0, 1]; (2) discrete L^1-L^2 Plancherel energy bridge (sum |f_i|)^2 <= n sum f_i^2; (3) exact 5th-order moment-matched disjoint-support distributions (TV = 1) separated by an explicit 8-unit ReLU network and by omega = pi characteristic-function probing, with invariance under arbitrary independent additive noise; (4) exact supplementary-storage fiber lower bounds; and (5) exact prime-field Shamir t = 3 linear and 5-party quadratic share identities over arbitrary commutative rings R, with the sharp quadratic threshold dichotomy 2t - 1 <= n.
+  authors: ["Jacob Sussman"]
+  responsible_maintainers: ["Jacob Sussman"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["cs.CR", "stat.TH", "cs.LO"]
+  msc2020: ["94A60", "62G10", "68V20"]
+sources:
+  - title: "Prime-field Shamir secret sharing quadratic leakage over F_p (crypto-notes 000096)"
+    authors: ["Anthropic Cryptography Research"]
+    id: "https://github.com/anthropics/crypto-notes"
+    type: other
+    relationship: background
+    location: "Note 000096"
+    note: "Motivates the prime-field Shamir quadratic share identity and small-hardware regime t <= (n+1)/2."
+  - title: "A Testing Methodology for Side-Channel Resistance Validation (TVLA)"
+    authors: ["Gilbert Goodwill", "Benjamin Jun", "Josh Jaffe", "Pankaj Rohatgi"]
+    id: "https://csrc.nist.gov/csrc/media/events/non-invasive-attack-testing-workshop/documents/08_goodwill.pdf"
+    type: paper
+    relationship: background
+    location: "Welch t-test leakage assessment methodology"
+    note: "Baseline statistical moment-based side-channel test bypassed by our exact 5th-order moment-matched comb."
+related_formalizations: []
+status:
+  scope: >-
+    All eight Challenge theorems are proved universally over arbitrary discrete distributions p, q : Fin n -> R, arbitrary randomized classifiers c : Fin n -> [0, 1], arbitrary commutative rings R, and arbitrary natural numbers t, n, with zero custom definitions in their types. The remaining modules additionally verify the explicit 5th-order TVLA-blind comb, explicit 8-neuron ReLU classifier, noise-convolution invariance, and fiber-cardinality bounds. Empirical power-trace z-scores and ChipWhisperer simulations live in the companion Python scripts and are recorded separately as exact integer comparison witnesses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: agent
+      models: ["Gemini"]
+      framework: "Antigravity CLI"
+      tool_setup: "Lean v4.37.1 formalization, Palomar Challenge/Comparator packaging, strict -DautoImplicit=false -DwarningAsError=true checks, and fresh leanchecker replay on Linux."
+  notes: >-
+    Initiated, directed, and reviewed by Jacob Sussman with Gemini (Antigravity CLI).
+    Verified on Lean v4.37.1 / Mathlib 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf with zero sorry (outside Challenge.lean),
+    zero custom axioms, #print axioms subset of [propext, Classical.choice, Quot.sound],
+    and fresh kernel replay via leanchecker --verbose --fresh Compare.
+fidelity:
+  divergences: >-
+    None on the formal mathematical theorems. The universal accuracy ceiling holds for all discrete distributions supported on Fin n; extending it to continuous Lebesgue densities is not formalized here. Empirical t-test / z-score statistics from simulated traces are certified only as arithmetic comparison witnesses.
+review:
+  status: agent-reviewed
+  reviewers: ["Gemini"]
+  notes: >-
+    Automated statement fidelity, zero-cheat scan, strict compiler check
+    (-DautoImplicit=false -DwarningAsError=true), axiom audit, and fresh leanchecker replay
+    performed by Gemini (Antigravity CLI) under Jacob Sussman's direction.
+alignment:
+  namespace: CFTVLAShamir
+  statements:
+    - source: "Companion manuscript — bayes_optimal_accuracy_le_half_plus_half_tv"
+      lean: CFTVLAShamir.bayes_optimal_accuracy_le_half_plus_half_tv
+      module: CFTVLAShamir
+      status: proved
+      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+    - source: "Companion manuscript — plancherel_l1_le_sqrt_n_l2"
+      lean: CFTVLAShamir.plancherel_l1_le_sqrt_n_l2
+      module: CFTVLAShamir
+      status: proved
+      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+    - source: "Companion manuscript — cf_tvla_comb_pi_exact_separation"
+      lean: CFTVLAShamir.cf_tvla_comb_pi_exact_separation
+      module: CFTVLAShamir
+      status: proved
+      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+    - source: "Companion manuscript — gaussian_cf_damping_preserves_tv_ordering"
+      lean: CFTVLAShamir.gaussian_cf_damping_preserves_tv_ordering
+      module: CFTVLAShamir
+      status: proved
+      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+    - source: "Companion manuscript — shamir_t3_linear_lagrange_exact"
+      lean: CFTVLAShamir.shamir_t3_linear_lagrange_exact
+      module: CFTVLAShamir
+      status: proved
+      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+    - source: "Companion manuscript — shamir_t3_n5_quadratic_relation_exact"
+      lean: CFTVLAShamir.shamir_t3_n5_quadratic_relation_exact
+      module: CFTVLAShamir
+      status: proved
+      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+    - source: "Companion manuscript — half_circle_decay_upper_bound_064"
+      lean: CFTVLAShamir.half_circle_decay_upper_bound_064
+      module: CFTVLAShamir
+      status: proved
+      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+    - source: "Companion manuscript — quadratic_vs_linear_threshold_dichotomy"
+      lean: CFTVLAShamir.quadratic_vs_linear_threshold_dichotomy
+      module: CFTVLAShamir
+      status: proved
+      note: "Zero custom definitions in the theorem type; verified against Challenge.lean."
+acknowledgements: "Lean and Mathlib contributors."

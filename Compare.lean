@@ -1,0 +1,16 @@
+module
+
+public import CFTVLAShamir
+
+@[expose] public section
+
+#print axioms CFTVLAShamir.bayes_optimal_accuracy_le_half_plus_half_tv
+#print axioms CFTVLAShamir.plancherel_l1_le_sqrt_n_l2
+#print axioms CFTVLAShamir.cf_tvla_comb_pi_exact_separation
+#print axioms CFTVLAShamir.gaussian_cf_damping_preserves_tv_ordering
+#print axioms CFTVLAShamir.shamir_t3_linear_lagrange_exact
+#print axioms CFTVLAShamir.shamir_t3_n5_quadratic_relation_exact
+#print axioms CFTVLAShamir.half_circle_decay_upper_bound_064
+#print axioms CFTVLAShamir.quadratic_vs_linear_threshold_dichotomy
+
+end
